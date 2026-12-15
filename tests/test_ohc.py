@@ -18,7 +18,7 @@ loader.exec_module(ohc)
 class LabelTests(unittest.TestCase):
     def test_sanitize_produces_valid_labels(self):
         cases = ["Hermes Agent", "orgo-desktop", "ab--cd", "12345678", "deadbeef", "x", "",
-                 "Ünïcödé Bot!!", "a" * 80, "My   Agent__42", "--lead-trail--"]
+                 "Ünïcödé Bot!!", "orgo", "Orgo", "orgo-", "orgo-orgo", "orgo-orgo-agent", "a" * 80, "My   Agent__42", "--lead-trail--"]
         for raw in cases:
             for _ in range(5):
                 lab = ohc.sanitize_label(raw)
